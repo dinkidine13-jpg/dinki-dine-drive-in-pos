@@ -1,0 +1,91 @@
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = record {name: text;};
+type OrderItemAddon = 
+ record {
+   addonId: nat;
+   name: text;
+   price: float64;
+ };
+type OrderItem = 
+ record {
+   addons: vec OrderItemAddon;
+   menuItemId: nat;
+   name: text;
+   price: float64;
+   quantity: nat;
+ };
+type Order = 
+ record {
+   carColour: text;
+   carModel: text;
+   carNumber: text;
+   createdAt: int;
+   id: nat;
+   items: vec OrderItem;
+   mobileNumber: text;
+   status: text;
+   subtotal: float64;
+   tax: float64;
+   total: float64;
+ };
+type MenuItem = 
+ record {
+   available: bool;
+   categoryId: nat;
+   description: text;
+   id: nat;
+   name: text;
+   price: float64;
+ };
+type Category = 
+ record {
+   id: nat;
+   name: text;
+ };
+type Addon = 
+ record {
+   id: nat;
+   menuItemId: opt nat;
+   name: text;
+   price: float64;
+ };
+service : {
+  _initializeAccessControlWithSecret: (userSecret: text) -> ();
+  addAddon: (name: text, price: float64, menuItemId: opt nat) -> (nat);
+  addCategory: (name: text) -> (nat);
+  addMenuItem: (name: text, description: text, price: float64, categoryId:
+   nat, available: bool) -> (nat);
+  appendToOrder: (orderId: nat, newItems: vec OrderItem) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  deleteAddon: (id: nat) -> ();
+  deleteCategory: (id: nat) -> ();
+  deleteMenuItem: (id: nat) -> ();
+  getAddons: () -> (vec Addon) query;
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getCategories: () -> (vec Category) query;
+  getMenuItems: () -> (vec MenuItem) query;
+  getOrders: () -> (vec Order) query;
+  getPaymentSettings: () -> (text, text) query;
+  getUserProfile: (user: principal) -> (opt UserProfile) query;
+  isCallerAdmin: () -> (bool) query;
+  placeOrder: (mobileNumber: text, carModel: text, carColour: text,
+   carNumber: text, items: vec OrderItem) -> (variant {
+                                                err: text;
+                                                ok: nat;
+                                              });
+  saveCallerUserProfile: (profile: UserProfile) -> ();
+  setPaymentSettings: (phonepe: text, paytm: text) -> ();
+  updateMenuItem: (id: nat, name: text, description: text, price: float64,
+   categoryId: nat, available: bool) -> ();
+  updateOrderStatus: (orderId: nat, status: text) -> ();
+}

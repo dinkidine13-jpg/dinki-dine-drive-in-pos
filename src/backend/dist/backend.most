@@ -1,0 +1,107 @@
+// Version: 1.0.0
+type Addon__167823777 =
+  {id : Nat; menuItemId : ?Nat; name : Text; price : Float};
+type Category__164941945 = {id : Nat; name : Text};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type MenuItem__727296599 =
+  {
+    available : Bool;
+    categoryId : Nat;
+    description : Text;
+    id : Nat;
+    name : Text;
+    price : Float
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OrderItemAddon__530184331 = {addonId : Nat; name : Text; price : Float};
+type OrderItem__592186033 =
+  {
+    addons : [OrderItemAddon__530184331];
+    menuItemId : Nat;
+    name : Text;
+    price : Float;
+    quantity : Nat
+  };
+type OrderV1__793055768 =
+  {
+    carColour : Text;
+    carModel : Text;
+    createdAt : Int;
+    id : Nat;
+    items : [OrderItem__592186033];
+    mobileNumber : Text;
+    status : Text;
+    subtotal : Float;
+    tax : Float;
+    total : Float
+  };
+type Order__762448211 =
+  {
+    carColour : Text;
+    carModel : Text;
+    carNumber : Text;
+    createdAt : Int;
+    id : Nat;
+    items : [OrderItem__592186033];
+    mobileNumber : Text;
+    status : Text;
+    subtotal : Float;
+    tax : Float;
+    total : Float
+  };
+type UserProfile__491224006 = {name : Text};
+type UserRole__521596351 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__521596351>
+    };
+  stable addons :
+    {
+      var root : Node__46230540<Nat, Addon__167823777>;
+      var size : Nat__490723111
+    };
+  stable categories :
+    {
+      var root : Node__46230540<Nat, Category__164941945>;
+      var size : Nat__490723111
+    };
+  stable menuItems :
+    {
+      var root : Node__46230540<Nat, MenuItem__727296599>;
+      var size : Nat__490723111
+    };
+  stable var nextAddonId : Nat;
+  stable var nextCategoryId : Nat;
+  stable var nextMenuItemId : Nat;
+  stable var nextOrderId : Nat;
+  stable orders :
+    {
+      var root : Node__46230540<Nat, OrderV1__793055768>;
+      var size : Nat__490723111
+    };
+  stable ordersV2 :
+    {
+      var root : Node__46230540<Nat, Order__762448211>;
+      var size : Nat__490723111
+    };
+  stable var paytmUpiId : Text;
+  stable var phonepeUpiId : Text;
+  stable userProfiles :
+    {
+      var root : Node__46230540<Principal, UserProfile__491224006>;
+      var size : Nat__490723111
+    }
+};

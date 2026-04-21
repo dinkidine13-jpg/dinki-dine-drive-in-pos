@@ -1,0 +1,27 @@
+{
+  "overview": "Dinki Dine Drive-In POS is a web-based ordering and billing system for a vegetarian restaurant in Mangalore, supporting both Drive-In (car-based) and Dine-In (table-based) customers. Customers scan a QR code to enter their details, browse a full menu with addons, and place orders. Staff manage orders via a live dashboard with status updates and print invoices.",
+  "features": [
+    "Drive-In and Dine-In ordering modes",
+    "Separate QR codes for Dine-In and Drive-In customers",
+    "Live staff dashboard with order status management",
+    "Menu management with categories, items, and addons",
+    "GST split (CGST 2.5% + SGST 2.5%) on invoices",
+    "Payment options: Cash, PhonePe, Paytm UPI QR codes",
+    "Printable consolidated KOT invoice",
+    "Restaurant location page with Google Maps",
+    "Audio notifications for staff and customers",
+    "Admin panel with Internet Identity authentication"
+  ],
+  "category": "business",
+  "tags": [
+    "restaurant",
+    "pos",
+    "ordering",
+    "qr-code",
+    "drive-in",
+    "dine-in",
+    "mangalore",
+    "vegetarian"
+  ],
+  "last_updated": "2026-04-21T01:39:43.076Z"
+}
